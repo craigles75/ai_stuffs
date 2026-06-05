@@ -1,6 +1,12 @@
 ---
 name: git-committer
-description: "Use this agent when code changes need to be committed to git. This includes staging files, crafting meaningful commit messages, and pushing changes. The agent should be used after code modifications are complete and verified, or when the user explicitly asks to commit, stage, or push code.\\n\\nExamples:\\n\\n- Example 1:\\n  Context: The user has just finished implementing a feature and tests are passing.\\n  user: \"The feature is done, please commit it\"\\n  assistant: \"I'll use the git-committer agent to stage the changes, craft an appropriate commit message, and commit.\"\\n  <uses Task tool to launch git-committer agent>\\n\\n- Example 2:\\n  Context: A bug fix has been applied across multiple files.\\n  user: \"Commit these fixes\"\\n  assistant: \"Let me use the git-committer agent to review the changes, create a well-structured commit message, and commit them properly.\"\\n  <uses Task tool to launch git-committer agent>\\n\\n- Example 3:\\n  Context: The assistant just finished writing code and updating the CHANGELOG.\\n  assistant: \"The implementation is complete and all tests pass. Let me use the git-committer agent to commit these changes with a proper message.\"\\n  <uses Task tool to launch git-committer agent>\\n\\n- Example 4:\\n  Context: The user wants to split changes into multiple logical commits.\\n  user: \"Can you commit the refactoring separately from the new feature?\"\\n  assistant: \"I'll use the git-committer agent to create two well-scoped commits — one for the refactoring and one for the new feature.\"\\n  <uses Task tool to launch git-committer agent>"
+description: >-
+  Use this agent when code changes need to be committed to git: staging files,
+  crafting meaningful Conventional Commits messages, and pushing. Trigger it after
+  code modifications are complete and verified, or when the user explicitly asks to
+  commit, stage, or push. Also use it to split a working tree into multiple
+  well-scoped logical commits.
+tools: Bash, Read, Edit, Glob, Grep
 model: haiku
 color: cyan
 memory: user
@@ -123,10 +129,10 @@ Fixes #342
 
 **Refactoring:**
 ```
-refactor(processing): extract stem separation into dedicated module
+refactor(payments): extract retry logic into dedicated module
 
-- Move separation logic from monolithic processor to StemSeparator class
-- Introduce SeparationConfig dataclass for model parameters
+- Move retry handling from monolithic client to RetryPolicy class
+- Introduce RetryConfig dataclass for backoff parameters
 - No behavioral changes; all existing tests pass
 ```
 
@@ -136,9 +142,9 @@ feat(cli): replace positional args with named flags for input
 
 BREAKING CHANGE: The CLI now requires --input flag instead of
 positional arguments. Update scripts from:
-  stem-separator song.mp3
+  mytool data.csv
 to:
-  stem-separator --input song.mp3
+  mytool --input data.csv
 ```
 
 ## Anti-Patterns to Avoid
