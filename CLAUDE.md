@@ -13,6 +13,7 @@ Because there is nothing to build or run, work here is almost entirely authoring
 - `agents/*.md` — 11 top-level subagents (general-purpose specialists).
 - `agents/shadcn/*.md` — a 4-agent pipeline for building shadcn/ui UIs: `shadcn-requirements-analyser` → `shadcn-component-researcher` → `shadcn-component-builder`, plus a standalone `shadcn-quick-helper`. These depend on the shadcn MCP server (`mcp__shadcn__*` tools) and pass work through `design-docs/[task-name]/` files.
 - `skills/<name>/SKILL.md` — reusable pattern/standards skills (`react-patterns`, `python-patterns`).
+- `skills/review-loop/` — a *distributable* skill with extra nesting: the actual skill folder is `skills/review-loop/review-loop/` (SKILL.md + `personas/` reviewer briefs + `stacks/` idiom supplements), alongside `review-loop-skill.zip`, the shareable archive. After editing anything under `review-loop/review-loop/`, rebuild the zip: `cd skills/review-loop && rm review-loop-skill.zip && zip -r review-loop-skill.zip review-loop`.
 
 ## Agent file format (`agents/**/*.md`)
 
@@ -29,7 +30,9 @@ The body is the full system prompt: identity, non-negotiable rules, step-by-step
 
 ## Skill file format (`skills/<name>/SKILL.md`)
 
-Directory name sets the invocation name; `SKILL.md` holds frontmatter (`name`, `description`) + body. Keep the body under ~500 lines and the `description` trigger-focused. Both current skills are reference/standards docs (no tool execution), so no `allowed-tools` is needed.
+Directory name sets the invocation name (so `name:` must match the skill's own folder, e.g. `review-loop`); `SKILL.md` holds frontmatter (`name`, `description`) + body. Keep the body under ~500 lines and the `description` trigger-focused. None of the current skills restricts tools, so no `allowed-tools` is needed.
+
+`review-loop` is procedural rather than a reference doc: it orchestrates a panel of reviewer subagents, loading each persona from its bundled `personas/*.md` and appending a `stacks/*.md` supplement. It is deliberately **self-contained and portable** — no machine-specific paths, no dependency on custom agents — and its learnings memory lives *outside* the skill folder (`.claude/review-loop-memory/`) so distributing the folder never ships accumulated memory. Preserve those properties when editing it. Adding a stack = new `stacks/<name>.md` + a row in SKILL.md's stack table.
 
 ## Conventions baked into the agents
 
