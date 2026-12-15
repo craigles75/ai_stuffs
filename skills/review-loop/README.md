@@ -42,6 +42,10 @@ You should end up with `.../skills/review-loop/SKILL.md` plus its `personas/`
 and `stacks/` subfolders. No restart needed — Claude Code picks up skills on
 the next session (run `/help` to confirm it's listed).
 
+Working from a clone of this repo? Run `./install-home.sh` instead. It symlinks
+`review-loop/` into `~/.claude/skills/`, so the installed skill follows the
+checkout and a `git pull` updates it. Only do this with a repo you trust.
+
 ## Use
 
 ```
@@ -66,6 +70,7 @@ Claude then:
 
 ```
 review-loop-skill.zip     the shareable archive — this is what you distribute
+install-home.sh           symlinks the skill into ~/.claude/skills from a clone
 review-loop/              the skill itself
 ├── SKILL.md              the procedure (panel, gate, memory protocol)
 ├── README.md             docs that travel with the skill
